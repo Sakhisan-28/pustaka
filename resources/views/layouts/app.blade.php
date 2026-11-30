@@ -32,13 +32,29 @@
                         Register
                     </a>
                 @else
-                    <span class="text-warm-700 font-medium hidden sm:inline">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-warm-600 hover:text-red-600 transition font-medium">
-                            Logout
-                        </button>
-                    </form>
+                    <div class="relative">
+                    <button type="button" class="flex items-center gap-2 text-warm-700 font-medium hover:text-primary transition">
+                        <span class="rounded-full bg-warm-200 px-2.5 py-0.5 text-xs font-medium">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        </span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-44 rounded-lg border bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+                        <a href="{{ route('bookshelf') }}" class="block px-4 py-2 text-sm text-warm-700 hover:bg-warm-100">
+                            Buku Saya
+                        </a>
+                        <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-warm-700 hover:bg-warm-100">
+                            Pengaturan Profil
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}" class="block w-full">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2 text-sm text-red-600 hover:bg-red-100">
+                                Logout
+                            </button>
+                        </form>
+                        </div>
                 @endguest
             </div>
         </nav>
