@@ -32,8 +32,8 @@
                         Register
                     </a>
                 @else
-                    <div class="relative">
-                    <button type="button" class="flex items-center gap-2 text-warm-700 font-medium hover:text-primary transition">
+                    <div x-data="{ open: false }" class="relative" @click.outside="open = false">
+                    <button type="button" @click="open = !open" class="flex items-center gap-2 text-warm-700 font-medium hover:text-primary transition">
                         <span class="rounded-full bg-warm-200 px-2.5 py-0.5 text-xs font-medium">
                             {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                         </span>
@@ -41,7 +41,7 @@
                             <path d="M5 12h14M12 5l7 7-7 7"/>
                         </svg>
                     </button>
-                    <div class="absolute right-0 mt-2 w-44 rounded-lg border bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+                    <div x-show="open" class="absolute right-0 mt-2 w-44 rounded-lg border bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50">
                         <a href="{{ route('bookshelf') }}" class="block px-4 py-2 text-sm text-warm-700 hover:bg-warm-100">
                             Buku Saya
                         </a>
